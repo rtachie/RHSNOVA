@@ -38,3 +38,21 @@ BTS4493 Software Engineering Project
 #### Non-Functional Requirement
 
 - *NFR-02 (Performance):* The system shall return customer searches and energy summaries within 2 seconds for at least 95% of requests under a test load of 20 concurrent users and 10,000 energy records.
+
+### Wan Muhammad Syahir bin Abdul Rahman (TG24011)
+
+*Role:* UI/UX Designer & QA Engineer
+
+*Module:* Installation Management
+
+#### Functional Requirements
+
+- *FR-05:* The system shall allow authorized staff to create an installation project linked to an existing customer, with site, capacity in kWp and scheduled date.
+
+- *FR-06:* The system shall allow authorized staff to view installation projects and update their status from Scheduled to In Progress to Completed.
+
+#### Non-Functional Requirement
+
+- *NFR-03 (Usability):* At least 4 of 5 representative staff users shall complete an installation status update within 60 seconds without assistance during usability testing.
+
+- 
