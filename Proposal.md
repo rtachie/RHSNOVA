@@ -83,13 +83,17 @@ Bootstrap provides ready-made form components. The four screens share a small st
 
 # Task 4 / Request and data flow
 
-![Proposed production path and isolated demonstration](architecture/system-architecture.svg)
+![Proposed shared system and live browser prototype](architecture/system-architecture.svg)
 ## Production proposal
 Staff sign in over HTTPS. Flask checks session and role on every request. Customer staff maintain contacts, project staff update installations and energy staff enter production. Limit cross-module lookups to necessary IDs and labels.
 For a reading, the service starts a transaction and locks the project row. It checks completion, validates the date and decimal precision, then inserts. A unique-key conflict rolls back the request and returns a duplicate message.
 For reports, apply installation and date predicates before SUM. Show row counts to distinguish an empty period from measured zero.
-## Demonstration
-The browser stores fictional records in localStorage. A loopback server serves static files. There is no login, shared database, server authorization or secure transport demonstration. Concurrent edits across tabs may overwrite changes. Use one tab.
+## Live prototype on GitHub Pages
+https://rtachie.github.io/RHSNOVA/
+
+GitHub Pages serves the dashboard, customer directory, installation register and energy records over HTTPS. JavaScript validates entries and stores fictional data in the current browser. Use one tab to avoid conflicting edits. The demo has no login, role enforcement or shared database.
+## Automatic deployment
+When a change under prototype/ reaches main, GitHub Actions checks the six required files and JavaScript syntax. It packages only that folder and deploys it to Pages. Documentation-only updates skip deployment. Maintainers can also run Deploy SEMS prototype manually from main.
 
 # Task 5 / Relational model
 
@@ -203,7 +207,7 @@ All figures are planning assumptions in Malaysian ringgit. No prior budget was s
 | Subtotal |  | 240 h + hosting | 6120 |
 | Contingency |  | 10% | 612 |
 | Estimated total |  |  | 6732 |
-Existing computers and education or free software access are assumed. The team averages 5.7 hours per person per week. A local demo incurs no hosting charge. Labour represents effort value, not a payroll commitment. Each additional 10 hours adds RM 275 including contingency.
+Existing computers and education or free software access are assumed. The team averages 5.7 hours per person per week. The hosting allowance covers a proposed backend and excludes the static Pages demo. Labour represents effort value, not a payroll commitment. Each additional 10 hours adds RM 275 including contingency.
 
 # Task 7 / Customer Management
 
@@ -288,18 +292,24 @@ Assigned to Wan Muhammad Syahir bin Abdul Rahman. Use the shared test plan and f
 
 # Task 9 / Test method and observations
 
-## Planned execution
-Start the static demo in Chrome with a fresh origin and one tab. Assume an authorized operator for the workflow. Execute TC-01, 02, 05, 06, 03 and 04 in that order. Preserve state between checks. On failure record actual data, browser and steps. Restart in a clean context after fixes.
-## Observed browser results
-| Case | Chrome automation observation |
+## Live verification • 6 of 6 passed
+https://rtachie.github.io/RHSNOVA/
+
+Chrome automation used a fresh browser session and fictional data. Run TC-01, 02, 05, 06, 03 and 04 in sequence so the new customer and project remain available. The live run used the public URL in place of the loopback address in tests/browser.cjs.
+
+| Case | Observed result on the live site |
 | --- | --- |
-| TC-01 | Save confirmed C1006. |
-| TC-02 | ID search returned one row after the name-based edit. The new phone appeared. |
-| TC-03 | The selector had three options. Negative input raised rangeUnderflow. The valid save succeeded and the duplicate warning appeared. |
-| TC-04 | After reload, filtering showed one row and 12.50 kWh. Clearing showed 366.50 kWh. |
-| TC-05 | P106 and Demo Test appeared in the project table. |
-| TC-06 | Both status update messages appeared in sequence. |
-The six scripted flows passed their assertions. The script did not independently assert every visual state or authorization. All four pages fit the body width at 1024, 1280 and 1440 pixels. MySQL execution, access control, load and staff usability studies remain open.
+| TC-01 | Pass. Saving Demo Test created C1006 and a sixth customer row. |
+| TC-02 | Pass. Name search found the record. After editing, ID search returned one row with phone 000000001. |
+| TC-03 | Pass. The selector listed only P101, P102 and P106. The form rejected −1, accepted 12.50 kWh and blocked a second value for the same site and day. |
+| TC-04 | Pass. After reload, P106 on 13 November 2026 showed one row totalling 12.50 kWh. Clearing the filters restored 366.50 kWh. |
+| TC-05 | Pass. Creating Lab A for C1006 registered P106 as Scheduled. |
+| TC-06 | Pass. Start and Complete advanced P106 to In Progress and then Completed. The row offered no further transition. |
+
+## Additional checks
+All four pages fit widths of 1024, 1280 and 1440 pixels. Navigation, invalid contact feedback, reversed date ranges, zero generation and persisted edits passed. No failed network requests were observed during the run.
+## Verification limits
+A separate SQLite adaptation checked basic constraints. Native MySQL triggers and concurrency, production roles and transport, load performance and the timed staff study remain unverified.
 
 # Task 10 / Repository and version control
 
@@ -314,7 +324,15 @@ The public repository uses main. README.md contains the original requirements. T
 | f820cb7 | wsyahey10 | Add installation management requirements |
 ## Review boundary
 Commit subjects and authors were checked against local Git history. The account mapping follows the supplied team record. GitHub also confirmed admin access for rtachie and write access for hazim-246 and wsyahey10 at review time.
-The additional work is prepared on feature/sems-complete-project. See CHANGELOG.md for the separate review record. The unmodified screenshots belong only in the local appendix.
+
+## Release history
+PR #1 merged the team review materials. PR #2 enabled automatic GitHub Pages deployment at commit 4ff4502. The original contribution screenshots remain in the private appendix.
+## Deployment evidence
+https://github.com/rtachie/RHSNOVA/actions/runs/51301400949
+
+The merge triggered the workflow automatically. On attempt 1 the deployment step could not find the uploaded files. After confirming the upload, we reran the same workflow. Attempt 2 succeeded. The live dashboard showed the updated SEMS Dashboard title, and all four HTML files, the stylesheet and the JavaScript matched the merged source.
+## Live site
+https://rtachie.github.io/RHSNOVA/
 
 # Task 11 / Ethical responsibilities
 

@@ -10,11 +10,13 @@ Range and uniqueness checks cannot establish authenticity. Restrict write access
 ## Why Flask and MySQL?
 The workflow needs a small set of guarded transactions with relational constraints. Flask can coordinate those requests and MySQL can enforce keys even if two requests race.
 ## What did the team actually test?
-Chrome automation exercised six flows with seed data. Production security, load, usability and live MySQL remain separate checks.
+All six Chrome workflows passed on the live site using fictional records. Production security, load, usability and live MySQL remain separate checks.
 ## How would you measure the performance target?
 Run 20 users against 10,000 records, measure search and summary separately and count failures against the 95% within two seconds threshold.
 ## Is the budget a quotation?
 No. The rate and hosting allowance are modelling assumptions. Local delivery removes RM 120 plus RM 12 contingency.
+## How do changes reach the website?
+GitHub Actions checks and publishes prototype/ to https://rtachie.github.io/RHSNOVA/ when prototype files change on main. The first deployment attempt could not find the uploaded files. The retry succeeded and all six public files matched the source.
 ## What does Git prove?
 The history establishes three separate requirements commits. It does not establish who approved later drafts.
 ## What if generation predates commissioning?
