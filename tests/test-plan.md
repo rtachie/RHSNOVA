@@ -1,9 +1,11 @@
 # Test method and observations
 
+## Figma revision • 6 of 6 passed locally
+Chrome reproduced the six results below on the revised forms. The checks also confirmed the three headings, ten required field markers, ID preview, search prompt and guidance. The public results below refer to the earlier deployment.
 ## Live verification • 6 of 6 passed
 https://rtachie.github.io/RHSNOVA/
 
-Chrome automation used a fresh browser session and fictional data. Run TC-01, 02, 05, 06, 03 and 04 in sequence so the new customer and project remain available. The live run used the public URL in place of the loopback address in tests/browser.cjs.
+Chrome automation used a fresh browser session and fictional data. Run TC-01, 02, 05, 06, 03 and 04 in sequence so the new customer and project remain available. The earlier live run used the public URL. The revised test script accepts SEMS_URL for repeat runs.
 
 | Case | Observed result on the live site |
 | --- | --- |

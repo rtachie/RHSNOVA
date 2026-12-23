@@ -1,4 +1,6 @@
 # Review log
+## Figma form updates
+Synchronized three form headings, required markers, customer ID and search wording, daily generation rules and project status guidance. Refreshed Task 7, the matching presentation images and browser checks.
 ## Live verification materials
 Updated the proposal, presentation and checklist with the public URL, deployment retry and six passing Chrome workflows.
 

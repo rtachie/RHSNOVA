@@ -24,7 +24,7 @@ const {
 const safe = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const option = rows => rows.map(r => '<option value="' + r[0] + '">' + r[0] + ' · ' + safe(r[1]) + '</option>').join('');
 const completed = () => option(sites.filter(s => s[5] === 2).map(s => [s[0], s[2]]));
-const field = (label, id, type = 'text', extra = '') => '<label>' + label + (type === 'select' ? '<select id="' + id + '" required>' + extra + '</select>' : '<input required id="' + id + '" type="' + type + '" ' + extra + '>') + '</label>';
+const field = (label, id, type = 'text', extra = '') => '<label><span>' + label + '<span aria-hidden="true">*</span></span>' + (type === 'select' ? '<select id="' + id + '" required>' + extra + '</select>' : '<input required id="' + id + '" type="' + type + '" ' + extra + '>') + '</label>';
 const dateField = () => field(page === 2 ? 'Scheduled date' : 'Generation date', 'day', 'date');
 const amount = (label, min) => field(label, 'amount', 'number', 'step="0.01" min="' + min + '" max="99999999.99" placeholder="0.00"');
 let editing = -1;
@@ -33,11 +33,17 @@ const forms = ['',
   field('Existing customer', 'customer', 'select', option(customers)) + field('Installation site', 'site', 'text', 'maxlength="160" placeholder="Site name"') + amount('Capacity (kWp)', 0.01) + dateField(),
   field('Completed installation', 'project', 'select', completed()) + dateField() + amount('Energy generated (kWh)', 0)
 ];
+const guidance = [
+  '',
+  '* Required fields. Customer ID is automatically generated.',
+  'Project status flow: Scheduled → In Progress → Completed.',
+  'Only non-negative energy values are accepted. Duplicate records are not allowed.'
+];
 const buttons = ['', 'Add Customer', 'Create Project', 'Add Energy Record'];
 document.body.innerHTML = '<aside><strong><b>☀</b> RHSNOVA</strong><small>OPERATIONS</small>' + pages.map((p, i) => '<a class="' + (page === i ? 'active' : '') + '" href="' + p + '.html"><span>' + ['▦', '◎', '◇', 'ϟ'][i] + '</span>' + ['Dashboard', 'Customers', 'Installations', 'Energy records'][i] + '</a>').join('') + '<footer>SEMS &nbsp; / &nbsp; Demo<br>Fictional data only</footer></aside><main><header>Solar Energy Management System <em>● &nbsp; Local workspace</em></header><h1>' + titles[page] + '</h1><div id="metrics"></div>' +
-  (page ? '<section><h2 id="title"></h2><form>' + forms[page] + '<button id="save">' + buttons[page] + '</button></form><div role="status" id="note"></div></section>' : '') +
+  (page ? '<section><h2 id="title"></h2><form aria-describedby="guidance">' + forms[page] + '<button id="save">' + buttons[page] + '</button></form><div id="guidance">' + guidance[page] + '</div><div role="status" id="note"></div></section>' : '') +
   '<section><div class="toolbar"><h2>' + ['Installation overview', 'Customer directory', 'Installation projects', 'Generation history'][page] + '</h2>' +
-  (page === 1 ? '<input type="search" id="query" aria-label="Search customers" placeholder="Search by name or ID">' : page === 3 ? '<label>Installation<select id="filter"><option value="">All installations</option>' + completed() + '</select></label><label>From<input id="from" type="date"></label><label>Through<input id="to" type="date"></label><button class="light" id="reset">Clear</button>' : '') + '</div><div id="summary"></div><table></table></section></main>';
+  (page === 1 ? '<input type="search" id="query" aria-label="Search customers" placeholder="Search by customer name or ID">' : page === 3 ? '<label>Installation<select id="filter"><option value="">All installations</option>' + completed() + '</select></label><label>From<input id="from" type="date"></label><label>Through<input id="to" type="date"></label><button class="light" id="reset">Clear</button>' : '') + '</div><div id="summary"></div><table></table></section></main>';
 const total = rows => (rows.reduce((a, r) => a + r[2], 0) / 100).toFixed(2);
 
 function render() {
@@ -51,7 +57,7 @@ function render() {
     [
       ['Customers', customers.length],
       ['Linked customers', new Set(sites.map(s => s[1])).size],
-      ['Next customer ID', 'C' + (1001 + customers.length)]
+      ['Next Customer ID (Auto-generated)', 'C' + (1001 + customers.length)]
     ], stages.map((s, i) => [s, count(i)]), [
       ['Recorded energy', total(energy) + ' kWh'],
       ['Daily records', energy.length],
@@ -59,7 +65,7 @@ function render() {
     ]
   ][page];
   $('metrics').innerHTML = metrics.map(([k, v]) => '<article>' + k + '<strong>' + v + '</strong></article>').join('');
-  if (page) $('title').textContent = editing >= 0 ? 'Edit ' + customers[editing][0] : ['', 'Register customer', 'Register project', 'Record generation'][page];
+  if (page) $('title').textContent = editing >= 0 ? 'Edit ' + customers[editing][0] : ['', 'Register New Customer', 'Register New Installation Project', 'Record Daily Energy Generation'][page];
   let heads, rows;
   if (page === 1) {
     heads = ['Customer ID', 'Name', 'Phone', 'Email', 'Action'];
@@ -145,6 +151,3 @@ if (page) document.querySelector('form').onsubmit = e => {
   persist(msg);
 };
 render();
-if (page === 3) notice('Enter zero or more kWh. Only one reading per installation per day.');
-if (page === 1) notice('A unique ID is assigned when you save.');
-if (page === 2) notice('New projects start as Scheduled.');
