@@ -10,4 +10,4 @@ RHSNOVA Solar Technologies Sdn. Bhd. proposes the Solar Energy Management System
 ## Handoffs
 Raziq supplies the stable customer key to Syahir. Syahir supplies the completed project key to Hazim. Hazim returns the project identifier with each summary so staff can reconcile the result against the installation register.
 ## Review and authorship
-Each owner must refine one table and one screen, contribute two tests, explain an ethical risk and read a publication before writing a personal opinion. The original requirements commits establish authorship of Task 3 only. Remaining material is AI-assisted and awaits individual contributions.
+The original Git commits verify each member’s requirements. The team reports manual review of the proposal. AI assistance supported drafting, interface design, implementation, testing and formatting. Other individual contributions are not independently established by those commits.

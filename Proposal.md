@@ -1,3 +1,11 @@
+# Solar Energy Management System (SEMS)
+
+RHSNOVA Solar Technologies Sdn. Bhd. • BTS4493 Software Engineering • 2026/2027, Semester 1
+
+[Live demonstration](https://rtachie.github.io/RHSNOVA/) · [Repository](https://github.com/rtachie/RHSNOVA)
+
+Public edition. The lecturer’s front pages, student IDs and private evidence remain in the local submission.
+
 # Task 1 / Project topic and scope
 
 RHSNOVA needs a way to manage energy records and business operations for a solar company. SEMS follows one customer from registration through installation to daily generation reporting.
@@ -12,7 +20,7 @@ Staff register the customer once. A stable ID connects that customer to each pro
 ## Boundaries
 The proposal covers staff entry, status tracking and historical reporting. Daily production is measured in kWh and rated capacity in kWp. Billing, live inverter control, automated meter ingestion and forecasting are outside this release.
 
-# Task 2 / Company and responsibilities
+# Task 2 / Company, Product Name and Team Responsibilities
 
 RHSNOVA Solar Technologies Sdn. Bhd. proposes the Solar Energy Management System (SEMS). Staff can trace a reported total back to the site and then to the responsible customer account.
 ## Work allocation
@@ -24,9 +32,9 @@ RHSNOVA Solar Technologies Sdn. Bhd. proposes the Solar Energy Management System
 ## Handoffs
 Raziq supplies the stable customer key to Syahir. Syahir supplies the completed project key to Hazim. Hazim returns the project identifier with each summary so staff can reconcile the result against the installation register.
 ## Review and authorship
-Each owner must refine one table and one screen, contribute two tests, explain an ethical risk and read a publication before writing a personal opinion. The original requirements commits establish authorship of Task 3 only. Remaining material is AI-assisted and awaits individual contributions.
+The original Git commits verify each member’s requirements. The team reports manual review of the proposal. AI assistance supported drafting, interface design, implementation, testing and formatting. Other individual contributions are not independently established by those commits.
 
-# Task 3 / Approved requirements
+# Task 3 / Functional and Non-Functional Requirements
 
 ## Raziq / Customer Management
 FR-01: The system shall allow authorized staff to register a customer with name, phone and email, and generate a unique customer ID.
@@ -67,7 +75,7 @@ Access review. Exercise every protected route as anonymous, unauthorized and aut
 Load study. Seed 10,000 readings, run 20 simultaneous users and record wall time including errors. For each operation divide successful responses within two seconds by all attempts. Require at least 95%.
 Timed study. Give five representative staff a project ID and requested status change. Time from prompt to correct saved state. Require four unaided completions within 60 seconds. Obtain permission before recording observations.
 
-# Task 4 / Technology decisions
+# Task 4 / Technology Stack and Justification
 
 | Technology | Purpose and reason for selection | Limitation and response |
 | --- | --- | --- |
@@ -95,20 +103,20 @@ GitHub Pages serves the dashboard, customer directory, installation register and
 ## Automatic deployment
 When a change under prototype/ reaches main, GitHub Actions checks the six required files and JavaScript syntax. It packages only that folder and deploys it to Pages. Documentation-only updates skip deployment. Maintainers can also run Deploy SEMS prototype manually from main.
 
-# Task 5 / Relational model
+# Task 5 / Database Design and Data Models
 
 ![Customer, installation and daily reading relationships](database/erd.svg)
 ## Why three tables?
 A contact change affects one customer row even if that customer owns several projects. Each project carries its own capacity and schedule. A daily reading belongs to one project. The customer can therefore be found without repeating contact details in the energy history.
 ## Integrity rules
-Foreign keys restrict deletion of referenced accounts and projects. A composite unique constraint prevents concurrent inserts for the same project and day. Separate sites can report on the same date. A missing row means no reading was entered. Zero means staff recorded no production.
+Foreign keys restrict deletion of referenced accounts and projects. The constraint `UNIQUE (installation_id, generation_date)` prevents duplicate readings for one installation on the same day, including concurrent inserts. Separate sites can report on the same date. A missing row means no reading was entered. Zero means staff recorded no production.
 SQL triggers guard status transitions and reading eligibility. Operational roles should have insert and report access only for readings. A reviewed correction process would preserve the original and record who changed it.
 ## Implementation boundary
 The schema and seed script target a fresh MySQL 8.4 database. Browser IDs display C or P before the numeric key. The demo stores hundredths of kWh as integers to avoid fractional addition errors.
 
 # Task 5 / customer data dictionary
 
-Assigned reviewer: Raziq. All fields are NOT NULL.
+Module owner: Abdul Raziq. All fields are NOT NULL.
 
 | Field | SQL type | Constraint | Example |
 | --- | --- | --- | --- |
@@ -129,7 +137,7 @@ FR-01 and FR-02. Generate the ID once. Validate email and phone before saving. D
 
 # Task 5 / installation data dictionary
 
-Assigned reviewer: Syahir. All fields are NOT NULL.
+Module owner: Wan Muhammad Syahir. All fields are NOT NULL.
 
 | Field | SQL type | Constraint | Example |
 | --- | --- | --- | --- |
@@ -156,13 +164,13 @@ FR-05 and FR-06. Resolve the customer first. Schedule each new project, then adv
 
 # Task 5 / energy_record data dictionary
 
-Assigned reviewer: Hazim. All fields are NOT NULL.
+Module owner: Mohamad Hazim. All fields are NOT NULL.
 
 | Field | SQL type | Constraint | Example |
 | --- | --- | --- | --- |
 | record_id | INT UNSIGNED | PK, auto | 1 |
 | installation_id | INT UNSIGNED | FK installation | 101 |
-| generation_date | DATE | Unique per site | 2026-11-01 |
+| generation_date | DATE | Unique per installation and date | 2026-11-01 |
 | kwh | DECIMAL(10,2) | Zero or more | 32.00 |
 ## Field use
 record_id — Reading key.
@@ -173,9 +181,9 @@ generation_date — Local production day.
 
 kwh — Daily output.
 ## Business rules
-FR-03 and FR-04. Reject a second value for a project on the same day even if the value differs. Sum daily production across inclusive boundaries. Validate precision before SQL conversion.
+FR-03 and FR-04. The SQL key is `UNIQUE (installation_id, generation_date)`. Reject a second value for a project on the same day even if the value differs. Sum daily production across inclusive boundaries. Validate precision before SQL conversion.
 
-# Task 6 / Development schedule
+# Task 6 / Gantt Chart and Cost Estimation
 
 ![Proposed activity windows across 14 weeks](planning/gantt-chart.svg)
 ## Milestones and dependencies
@@ -211,21 +219,21 @@ Existing computers and education or free software access are assumed. The team a
 
 # Task 7 / Customer Management
 
-Assigned to Raziq for customization and review. Editable frame at https://www.figma.com/design/v76bnbdsjaxroDb9CV8Aix/SEMS?node-id=1-2
+Module owner: Abdul Raziq. Editable frame at https://www.figma.com/design/v76bnbdsjaxroDb9CV8Aix/SEMS?node-id=1-2
 ![Customer Management at 1440 × 1024](designs/customer-management/frame.png)
 ## Interaction and acceptance
 FR-01 and FR-02. “Register New Customer” marks all three required fields with an asterisk. “Next Customer ID (Auto-generated)” previews the ID assigned on save. Use “Search by customer name or ID” to find and edit a contact without changing its ID.
 
 # Task 7 / Energy Records
 
-Assigned to Hazim for customization and review. Editable frame at https://www.figma.com/design/v76bnbdsjaxroDb9CV8Aix/SEMS?node-id=1-202
+Module owner: Mohamad Hazim. Editable frame at https://www.figma.com/design/v76bnbdsjaxroDb9CV8Aix/SEMS?node-id=1-202
 ![Energy Records at 1440 × 1024](designs/energy-records/frame.png)
 ## Interaction and acceptance
 FR-03 and FR-04. “Record Daily Energy Generation” requires a completed installation, date and energy in kWh. Zero is valid. Negative values and a second reading for the same installation and day are blocked. Use the installation and inclusive date filters to recalculate the total.
 
 # Task 7 / Installation Management
 
-Assigned to Syahir for customization and review. Editable frame at https://www.figma.com/design/v76bnbdsjaxroDb9CV8Aix/SEMS?node-id=1-93
+Module owner: Wan Muhammad Syahir. Editable frame at https://www.figma.com/design/v76bnbdsjaxroDb9CV8Aix/SEMS?node-id=1-93
 ![Installation Management at 1440 × 1024](designs/installation-management/frame.png)
 ## Interaction and acceptance
 FR-05 and FR-06. “Register New Installation Project” requires an existing customer, site, positive capacity and scheduled date. The form shows the status flow from Scheduled to In Progress to Completed. Start and Complete advance the project one step at a time.
@@ -292,12 +300,11 @@ Assigned to Wan Muhammad Syahir bin Abdul Rahman. Use the shared test plan and f
 
 # Task 9 / Test method and observations
 
-## Figma revision • 6 of 6 passed locally
-Chrome reproduced the six results below on the revised forms. The checks also confirmed the three headings, ten required field markers, ID preview, search prompt and guidance. The public results below refer to the earlier deployment.
 ## Live verification • 6 of 6 passed
-https://rtachie.github.io/RHSNOVA/
 
-Chrome automation used a fresh browser session and fictional data. Run TC-01, 02, 05, 06, 03 and 04 in sequence so the new customer and project remain available. The earlier live run used the public URL. The revised test script accepts SEMS_URL for repeat runs.
+[Live prototype](https://rtachie.github.io/RHSNOVA/) · [GitHub Pages run 51322825356](https://github.com/rtachie/RHSNOVA/actions/runs/51322825356)
+
+Chrome ran all six cases against the deployed Figma revision b4831cd with fictional data in a fresh session. The browser checks verified the headings, ten required field markers, ID preview, search prompt, guidance and body widths of 1024, 1280 and 1440 pixels. Cases ran in the order TC-01, 02, 05, 06, 03 and 04. The private submission contains six screenshots in Appendix B. The Actions run verifies publication. The separate browser run verifies the application.
 
 | Case | Observed result on the live site |
 | --- | --- |
@@ -328,32 +335,34 @@ The public repository uses main. README.md contains the original requirements. T
 Commit subjects and authors were checked against local Git history. The account mapping follows the supplied team record. GitHub also confirmed admin access for rtachie and write access for hazim-246 and wsyahey10 at review time.
 
 ## Release history
-PR #1 merged the team review materials. PR #2 enabled automatic GitHub Pages deployment at commit 4ff4502. The original contribution screenshots remain in the private appendix.
-## Deployment evidence
-https://github.com/rtachie/RHSNOVA/actions/runs/51301400949
 
-The merge triggered the workflow automatically. On attempt 1 the deployment step could not find the uploaded files. After confirming the upload, we reran the same workflow. Attempt 2 succeeded. The live dashboard showed the updated SEMS Dashboard title, and all four HTML files, the stylesheet and the JavaScript matched the merged source.
+PR #1 added the project materials. PR #2 enabled automatic Pages deployment. PR #3 updated the documentation. [PR #4](https://github.com/rtachie/RHSNOVA/pull/4) merged the revised Figma forms and browser tests at [b4831cd](https://github.com/rtachie/RHSNOVA/commit/b4831cd16534fdc3d72a0142d1adbbb5ec6410b8).
+
+## Deployment evidence
+
+[GitHub Actions run 51322825356](https://github.com/rtachie/RHSNOVA/actions/runs/51322825356) succeeded on the push to main. All four HTML pages, CSS and JavaScript matched the published prototype. Documentation-only changes skip deployment. The original GitHub screenshots remain private in Appendix A.
+
 ## Live site
 https://rtachie.github.io/RHSNOVA/
 
-# Task 11 / Ethical responsibilities
+# Task 11 / Ethical Concerns
 
-## Raziq / Contact privacy
+## Raziq — Contact Privacy
 Reusing service phone numbers for promotions without permission changes the purpose of collection. Customers risk unwanted contact and staff could expose home locations.
 
 Explain service use at registration. Separate optional marketing choices. Restrict access by role, encrypt transport and review retention. The analyst must document each field’s purpose and escalate disclosures.
 
-## Hazim / Energy integrity
+## Hazim — Energy Integrity
 An operator could replace a low reading with a plausible higher value. Customers and managers could make maintenance decisions on a false total even with a valid unique key.
 
 Separate entry from correction approval. Preserve the old value, operator, timestamp and reason in an audit trail. Reconcile exceptions with meter evidence. The engineer must disclose uncertainty and investigate anomalies.
 
-## Syahir / Accessible status controls
+## Syahir — Accessible Status Controls
 Colour-only badges or inaccessible buttons could exclude keyboard users and staff with limited colour perception. A false completion can expose a site to premature entry and mislead technicians.
 
 Pair colour with text, retain visible focus and announce changes. Test with keyboard users and representative staff. The designer should document failed tasks and revise ambiguous controls before sign-off.
 
-Each owner must assess and approve the proposed response. These safeguards describe the production design.
+These ethical safeguards are proposed for the production version of SEMS to ensure responsible, secure and accessible system operations.
 
 # Task 12 / Customer confidentiality
 
@@ -364,24 +373,20 @@ Guide agencies in identifying and protecting personally identifiable information
 The guidance links protection to disclosure impact and context. It recommends incident planning alongside safeguards. It does not determine Malaysian legal obligations.
 ## Application to SEMS
 A phone number linked to a solar installation can identify both a person and a location. Review the combination when specifying fields for project staff.
-## Draft opinion for Raziq to rewrite
-I would show the project team only the customer ID and display name by default. I would ask a dispatcher to demonstrate when a phone number is essential before expanding access.
-
-AI-assisted discussion prompt. The assigned member must read the publication, verify its relevance and supply an independent opinion before approval.
+## Individual Opinion
+I believe that protecting customer information is essential for the Solar Energy Management System (SEMS). Based on this publication, I would incorporate role-based access control, secure data transmission using HTTPS and data minimization into the Customer Management module. Only authorized staff should be allowed to access and modify customer contact information. These measures would reduce the risk of unauthorized access and improve customer trust in the system.
 
 # Task 12 / Interpreting solar production
 
-Dobos, A. P. (2014). PVWatts version 5 manual (NREL/TP-6A20-62641). National Renewable Energy Laboratory. https://doi.org/10.2172/1158421
+Dobos, A. P. (2014). PVWatts version 5 manual (NREL/TP-6A20-62641). National Renewable Energy Laboratory. DOI 10.2172/1158421. https://www.osti.gov/biblio/1158421
 ## Publication objective
 Explain how PVWatts estimates grid-connected photovoltaic production from limited inputs.
 ## Main contribution
 The model combines several submodels and built-in assumptions. The same rated capacity can produce different estimates as conditions change. An estimate cannot establish an actual meter reading.
 ## Application to SEMS
 Keep measured daily kWh separate from rated kWp. A future comparison would need site and weather inputs and consistent time intervals.
-## Draft opinion for Hazim to rewrite
-I would retain the original daily value even when it differs sharply from an estimate. A cloudy day and an input mistake can both look unusual. I would ask for meter verification before accepting a correction.
-
-AI-assisted discussion prompt. The assigned member must read the publication, verify its relevance and supply an independent opinion before approval.
+## Individual Opinion
+I believe that the PVWatts energy estimation approach could enhance the Energy Records module of SEMS in future development. I would use estimated solar energy generation as a reference for comparing actual recorded energy production. Significant differences between estimated and actual generation could be flagged for further investigation. However, estimated values should remain separate from actual meter readings to maintain data accuracy and integrity. This approach could help staff identify potential performance issues and make better maintenance decisions.
 
 # Task 12 / Accessible project updates
 
@@ -392,18 +397,16 @@ Define testable web accessibility criteria applicable to a staff-facing installa
 The recommendation covers colour dependence, keyboard operation, visible focus and status messages in criteria 1.4.1, 2.1.1, 2.4.7 and 4.1.3. It provides guidance rather than measured SEMS usability results.
 ## Application to SEMS
 Use explicit action labels and announce saved status. Test focus after a table refresh, especially when Complete disappears.
-## Draft opinion for Syahir to rewrite
-I would ask an operator to use only the keyboard and describe which project just changed. A fast click is insufficient if the operator cannot verify the correct row. I would revise the feedback before repeating the timed study.
-
-AI-assisted discussion prompt. The assigned member must read the publication, verify its relevance and supply an independent opinion before approval.
+## Individual Opinion
+I believe that implementing accessibility guidelines would improve the usability of the Installation Management module in SEMS. Based on WCAG 2.2, I would incorporate clear text labels, sufficient colour contrast, keyboard navigation and visible status indicators into the user interface. Installation statuses such as Scheduled, In Progress and Completed should be displayed using both text and colour. These improvements would help users understand project progress, reduce operational errors and provide a more accessible user experience.
 
 # Task 13 / References
 
 Campbell, A., Adams, C., Bradley Montgomery, R., Cooper, M., & Kirkpatrick, A. (Eds.). (2023, October 5). Web content accessibility guidelines (WCAG) 2.2. World Wide Web Consortium. https://www.w3.org/TR/2023/REC-WCAG22-20231005/
 
-Dobos, A. P. (2014). PVWatts version 5 manual (NREL/TP-6A20-62641). National Renewable Energy Laboratory. https://doi.org/10.2172/1158421
+Dobos, A. P. (2014). PVWatts version 5 manual (NREL/TP-6A20-62641). National Renewable Energy Laboratory. DOI 10.2172/1158421. https://www.osti.gov/biblio/1158421
 
-Figma. (n.d.). SEMS desktop review [AI-assisted design draft]. https://www.figma.com/design/v76bnbdsjaxroDb9CV8Aix/SEMS
+Figma. (n.d.). SEMS desktop review [AI-assisted design]. https://www.figma.com/design/v76bnbdsjaxroDb9CV8Aix/SEMS
 
 Git. (n.d.). Git reference. https://git-scm.com/docs
 
@@ -423,4 +426,8 @@ RHSNOVA project team. (n.d.). RHSNOVA [Requirements and commit history]. GitHub.
 
 The Bootstrap Authors. (n.d.). Bootstrap documentation. https://getbootstrap.com/docs/
 ## Project materials
-The architecture, ERD, schedule, interfaces and prototype code are original AI-assisted drafts. The local report also uses the BTS4493 project brief (2026/27, Semester 1) and supplied GitHub Repository and Version Control document. No handwritten drafts were supplied.
+The architecture, ERD, schedule, interfaces and prototype code are AI-assisted project materials. The local report also uses the BTS4493 project brief (2026/27, Semester 1) and supplied GitHub Repository and Version Control document. No handwritten drafts were supplied.
+
+## Appendix — Supporting evidence
+
+[Design exports](designs/figma-links.md) · [Test observations](tests/test-plan.md) · [GitHub history](evidence/github/README.md)

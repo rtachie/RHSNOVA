@@ -1,6 +1,6 @@
 # installation data dictionary
 
-Assigned reviewer: Syahir. All fields are NOT NULL.
+Module owner: Wan Muhammad Syahir. All fields are NOT NULL.
 
 | Field | SQL type | Constraint | Example |
 | --- | --- | --- | --- |

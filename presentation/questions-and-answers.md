@@ -16,8 +16,11 @@ Run 20 users against 10,000 records, measure search and summary separately and c
 ## Is the budget a quotation?
 No. The rate and hosting allowance are modelling assumptions. Local delivery removes RM 120 plus RM 12 contingency.
 ## How do changes reach the website?
-GitHub Actions checks and publishes prototype/ to https://rtachie.github.io/RHSNOVA/ when prototype files change on main. The first deployment attempt could not find the uploaded files. The retry succeeded and all six public files matched the source.
+GitHub Actions checks and publishes prototype/ to https://rtachie.github.io/RHSNOVA/ when prototype files change on main. Run 51322825356 deployed b4831cd successfully. All six public files matched the source.
 ## What does Git prove?
-The history establishes three separate requirements commits. It does not establish who approved later drafts.
+The history establishes three separate requirements commits. Those commits verify requirements authorship only.
 ## What if generation predates commissioning?
 FR-03 checks current completion. A historical cutoff would need an actual completion date and an agreed backfill policy. A scheduled date alone cannot establish commissioning.
+
+## How do the publications affect the design?
+Raziq proposes role checks, HTTPS and data minimization. Hazim proposes comparing production against PVWatts estimates while keeping meter data separate. Syahir proposes labels, keyboard control and status text alongside colour. These are design commitments. Production testing remains open.

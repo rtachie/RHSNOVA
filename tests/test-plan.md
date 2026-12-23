@@ -1,11 +1,10 @@
 # Test method and observations
 
-## Figma revision • 6 of 6 passed locally
-Chrome reproduced the six results below on the revised forms. The checks also confirmed the three headings, ten required field markers, ID preview, search prompt and guidance. The public results below refer to the earlier deployment.
 ## Live verification • 6 of 6 passed
-https://rtachie.github.io/RHSNOVA/
 
-Chrome automation used a fresh browser session and fictional data. Run TC-01, 02, 05, 06, 03 and 04 in sequence so the new customer and project remain available. The earlier live run used the public URL. The revised test script accepts SEMS_URL for repeat runs.
+[Live prototype](https://rtachie.github.io/RHSNOVA/) · [GitHub Pages run 51322825356](https://github.com/rtachie/RHSNOVA/actions/runs/51322825356)
+
+Chrome ran all six cases against the deployed Figma revision b4831cd with fictional data in a fresh session. The browser checks verified the headings, ten required field markers, ID preview, search prompt, guidance and body widths of 1024, 1280 and 1440 pixels. Cases ran in the order TC-01, 02, 05, 06, 03 and 04. The private submission contains six screenshots in Appendix B. The Actions run verifies publication. The separate browser run verifies the application.
 
 | Case | Observed result on the live site |
 | --- | --- |
