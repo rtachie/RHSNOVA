@@ -1,0 +1,311 @@
+* {
+  box-sizing: border-box
+}
+
+body {
+  margin: 0;
+  background: #f4f7f6;
+  color: #143b34;
+  font: 15px 'Segoe UI', sans-serif
+}
+
+aside {
+  background: #073d34;
+  color: white;
+  width: 235px;
+  position: fixed;
+  inset: 0 auto 0 0;
+  padding: 30px 18px
+}
+
+strong {
+  display: block;
+  font-size: 26px;
+  letter-spacing: -.7px
+}
+
+aside strong {
+  padding-left: 10px
+}
+
+b {
+  color: #ffcc50;
+  font-size: 32px
+}
+
+small {
+  display: block;
+  margin: 64px 14px 16px;
+  letter-spacing: 2px;
+  color: #acd0c6;
+  font-size: 11px;
+  font-weight: bold
+}
+
+a {
+  color: #00634e;
+  font-weight: 600;
+  text-decoration: none
+}
+
+aside a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  color: #e2f2ed;
+  margin-bottom: 6px;
+  border-radius: 8px
+}
+
+span {
+  font-size: 21px;
+  width: 24px;
+  text-align: center
+}
+
+.active,
+aside a:hover {
+  background: #176451;
+  color: white
+}
+
+.active span {
+  color: #ffd560
+}
+
+footer {
+  position: absolute;
+  bottom: 36px;
+  left: 32px;
+  color: #bcdbd3;
+  line-height: 1.8
+}
+
+main {
+  margin-left: 235px;
+  padding: 0 44px 40px;
+  max-width: 1540px
+}
+
+header {
+  padding: 26px 0;
+  border-bottom: 1px solid #d9e3df;
+  color: #46605b;
+  font-weight: 600
+}
+
+em {
+  float: right;
+  font-style: normal;
+  color: #08644b;
+  font-size: 14px
+}
+
+h1 {
+  font-size: 34px;
+  letter-spacing: -1px;
+  margin: 28px 0 22px
+}
+
+#metrics,
+form,
+.toolbar {
+  display: flex;
+  gap: 16px;
+  align-items: end
+}
+
+section,
+article {
+  background: white;
+  border: 1px solid #dce6e2;
+  border-radius: 14px;
+  box-shadow: 0 3px 7px #0d392c05
+}
+
+article {
+  flex: 1;
+  padding: 20px 24px;
+  color: #48625a;
+  font-weight: 600
+}
+
+article strong {
+  color: #123e34;
+  margin-top: 7px;
+  font-size: 29px
+}
+
+article:first-child {
+  background: #0b5748;
+  color: #ddf6ec
+}
+
+article:first-child strong {
+  color: #ffda77
+}
+
+section {
+  padding: 23px 26px;
+  margin-top: 22px;
+  overflow: auto
+}
+
+h2 {
+  font-size: 20px;
+  margin: 0 0 20px;
+  letter-spacing: -.4px
+}
+
+label {
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  min-width: 0
+}
+
+form label {
+  flex: 1
+}
+
+input,
+select,
+button {
+  background: white;
+  border: 1px solid #bdcec8;
+  color: #183b34;
+  padding: 0 12px;
+  height: 43px;
+  border-radius: 7px;
+  font: 15px 'Segoe UI', sans-serif;
+  min-width: 0
+}
+
+button {
+  background: #07654f;
+  color: white;
+  border: none;
+  font-weight: 600;
+  padding: 0 19px;
+  cursor: pointer
+}
+
+button:hover {
+  background: #074736
+}
+
+.light,
+mark {
+  background: #e2f5ec;
+  color: #075d45;
+  font-size: 14px;
+  padding: 7px 13px;
+  border-radius: 6px;
+  height: auto;
+  font-weight: 600;
+  white-space: nowrap
+}
+
+.light:hover {
+  background: #c9ebde
+}
+
+.s0 {
+  background: #edf1f5;
+  color: #405366
+}
+
+.s1 {
+  background: #fff2ce;
+  color: #794900
+}
+
+#note {
+  margin-top: 13px;
+  font-size: 14px;
+  color: #48625a
+}
+
+#note.error {
+  color: #a32516
+}
+
+.toolbar {
+  margin-bottom: 17px
+}
+
+.toolbar h2 {
+  margin: auto auto auto 0
+}
+
+.toolbar input[type=search] {
+  width: 300px
+}
+
+#summary:not(:empty) {
+  padding: 14px 18px;
+  background: #edf7f2;
+  color: #075844;
+  font-weight: bold;
+  margin-bottom: 14px
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: left;
+  font-size: 14px
+}
+
+td,
+th {
+  padding: 13px 12px;
+  border-bottom: 1px solid #e4ebe8;
+  overflow-wrap: anywhere
+}
+
+th {
+  color: #49625a;
+  background: #f4f7f6;
+  font-weight: 600
+}
+
+td:first-child {
+  font-weight: 600;
+  color: #05604a
+}
+
+tr:last-child td {
+  border: 0
+}
+
+@media(max-width:1250px) {
+  aside {
+    width: 195px;
+    padding: 24px 8px
+  }
+
+  main {
+    margin-left: 195px;
+    padding: 0 20px
+  }
+
+  section {
+    padding: 18px
+  }
+
+  form,
+  .toolbar {
+    flex-wrap: wrap
+  }
+
+  form label {
+    min-width: 155px
+  }
+
+  aside strong {
+    font-size: 22px
+  }
+}

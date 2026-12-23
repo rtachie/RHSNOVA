@@ -1,0 +1,16 @@
+# Review log
+## Baseline through f820cb7
+Individual Task 3 commits are documented in evidence/github/README.md.
+## Unreleased review changes
+Added proposal sections, traceability, model and SQL, estimates, Figma and browser screens, local demo, six planned cases, observed checks, ethics and publication prompts, and discussion materials.
+
+### AI-assisted commits on feature/sems-complete-project
+
+- f7c4792 Document SEMS scope, ownership and requirements traceability
+- e915a9f Model customer, installation and energy records with MySQL constraints
+- 48ad229 Estimate delivery milestones, effort and costs across 14 weeks
+- a41ab73 Build the local SEMS dashboard and three interactive workflows
+- 6ac1d65 Add editable Figma links and desktop design exports
+- dc899fb Cover all six functional requirements with cases and browser checks
+- 6ad479c Document ethical risks, research prompts and references
+- 66bd828 Assemble proposal and table discussion materials for team review

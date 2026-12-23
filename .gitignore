@@ -1,0 +1,25 @@
+# Private assessment and submission materials
+*.docx
+*.pdf
+*.doc
+*.zip
+*.pem
+*.key
+*.pfx
+.env*
+*credentials*
+*secret*
+*.log
+*.tmp
+~$*
+Local/
+private/
+submission/
+node_modules/
+.venv/
+__pycache__/
+.DS_Store
+Thumbs.db
+.vscode/
+evidence/github/*
+!evidence/github/README.md
