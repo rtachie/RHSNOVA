@@ -58,7 +58,7 @@ aside a {
   border-radius: 8px
 }
 
-span {
+aside span {
   font-size: 21px;
   width: 24px;
   text-align: center
@@ -134,7 +134,8 @@ article {
 article strong {
   color: #123e34;
   margin-top: 7px;
-  font-size: 29px
+  font-size: 28px;
+  font-weight: 700
 }
 
 article:first-child {
@@ -183,6 +184,11 @@ button {
   min-width: 0
 }
 
+input::placeholder {
+  color: #183b34;
+  opacity: 1
+}
+
 button {
   background: #07654f;
   color: white;
@@ -222,7 +228,8 @@ mark {
   color: #794900
 }
 
-#note {
+#guidance,
+#note:not(:empty) {
   margin-top: 13px;
   font-size: 14px;
   color: #48625a

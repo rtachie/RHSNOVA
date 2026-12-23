@@ -61,6 +61,10 @@ The [Pages workflow](https://github.com/rtachie/RHSNOVA/actions/workflows/pages.
 
 - *NFR-03 (Usability):* At least 4 of 5 representative staff users shall complete an installation status update within 60 seconds without assistance during usability testing.
 
+## Interface designs
+
+Compare the [three editable Figma frames](designs/figma-links.md) with the [customer](designs/customer-management/), [energy](designs/energy-records/) and [installation](designs/installation-management/) screens. Asterisks mark required fields. Each form keeps the guidance visible alongside validation messages.
+
 ## SEMS review materials
 [Proposal draft](Proposal.md) · [Checklist](PROJECT_CHECKLIST.md) · [Editable screens](designs/figma-links.md) · [Tests](tests/test-plan.md) · [Discussion](presentation/presentation-outline.md)
 

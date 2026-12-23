@@ -8,7 +8,7 @@
 | 4 | Pending Review | Review proposed Flask and MySQL stack separately from the live demo |
 | 5 | Pending Individual Contribution | Owners refine tables and execute SQL |
 | 6 | Pending Review | Confirm effort and rate assumptions |
-| 7 | Pending Individual Contribution | Customize and approve three frames |
+| 7 | Pending Individual Contribution | Three revised Figma frames exported and applied to Task 7. Owner approval pending. |
 | 9 | Pending Individual Contribution | Six live checks passed. Each owner must review and rerun their pair. |
 | 10 | Completed | Original history preserved. PR #2 enabled automatic GitHub Pages deployment. |
 | 11 | Pending Individual Contribution | Personalize one concern each |
@@ -18,6 +18,8 @@
 
 Task 8 is not applicable. The brief skips it. PR #1 merged and the prototype is live on GitHub Pages. Local PDF and Word review copies await team approval before submission.
 
+## Figma revision
+The local website and Task 7 use the revised forms. All six Chrome cases passed locally, including checks for the new labels and guidance. Confirm the updated release on GitHub Pages after deployment.
 ## Live deployment and verification
 
 **[Open SEMS](https://rtachie.github.io/RHSNOVA/)** · [Workflow run](https://github.com/rtachie/RHSNOVA/actions/runs/51301400949) · [Detailed observations](tests/test-plan.md)

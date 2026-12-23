@@ -214,21 +214,21 @@ Existing computers and education or free software access are assumed. The team a
 Assigned to Raziq for customization and review. Editable frame at https://www.figma.com/design/v76bnbdsjaxroDb9CV8Aix/SEMS?node-id=1-2
 ![Customer Management at 1440 × 1024](designs/customer-management/frame.png)
 ## Interaction and acceptance
-FR-01 and FR-02. Enter name, phone and email. The next ID preview becomes a stable key on save. A success message confirms the ID. Invalid contact details block submission. Search by ID or name and select Edit to reuse the form.
+FR-01 and FR-02. “Register New Customer” marks all three required fields with an asterisk. “Next Customer ID (Auto-generated)” previews the ID assigned on save. Use “Search by customer name or ID” to find and edit a contact without changing its ID.
 
 # Task 7 / Energy Records
 
 Assigned to Hazim for customization and review. Editable frame at https://www.figma.com/design/v76bnbdsjaxroDb9CV8Aix/SEMS?node-id=1-202
 ![Energy Records at 1440 × 1024](designs/energy-records/frame.png)
 ## Interaction and acceptance
-FR-03 and FR-04. Select a completed site, day and kWh. A negative entry triggers browser validation. A duplicate shows an inline error. Filter by site and inclusive dates to recalculate the total. The frame shows the first visible rows. Scroll in the demo for the full list.
+FR-03 and FR-04. “Record Daily Energy Generation” requires a completed installation, date and energy in kWh. Zero is valid. Negative values and a second reading for the same installation and day are blocked. Use the installation and inclusive date filters to recalculate the total.
 
 # Task 7 / Installation Management
 
 Assigned to Syahir for customization and review. Editable frame at https://www.figma.com/design/v76bnbdsjaxroDb9CV8Aix/SEMS?node-id=1-93
 ![Installation Management at 1440 × 1024](designs/installation-management/frame.png)
 ## Interaction and acceptance
-FR-05 and FR-06. Select an existing customer, enter site, positive capacity and date, then create the project. Start advances Scheduled to In Progress. Complete closes it. Text accompanies each colour so the next action is explicit.
+FR-05 and FR-06. “Register New Installation Project” requires an existing customer, site, positive capacity and scheduled date. The form shows the status flow from Scheduled to In Progress to Completed. Start and Complete advance the project one step at a time.
 
 # Task 9 / Customer Management tests
 
@@ -292,10 +292,12 @@ Assigned to Wan Muhammad Syahir bin Abdul Rahman. Use the shared test plan and f
 
 # Task 9 / Test method and observations
 
+## Figma revision • 6 of 6 passed locally
+Chrome reproduced the six results below on the revised forms. The checks also confirmed the three headings, ten required field markers, ID preview, search prompt and guidance. The public results below refer to the earlier deployment.
 ## Live verification • 6 of 6 passed
 https://rtachie.github.io/RHSNOVA/
 
-Chrome automation used a fresh browser session and fictional data. Run TC-01, 02, 05, 06, 03 and 04 in sequence so the new customer and project remain available. The live run used the public URL in place of the loopback address in tests/browser.cjs.
+Chrome automation used a fresh browser session and fictional data. Run TC-01, 02, 05, 06, 03 and 04 in sequence so the new customer and project remain available. The earlier live run used the public URL. The revised test script accepts SEMS_URL for repeat runs.
 
 | Case | Observed result on the live site |
 | --- | --- |
