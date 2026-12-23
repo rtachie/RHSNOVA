@@ -1,4 +1,7 @@
 # Review log
+## GitHub Pages
+Added the live demo link and a Pages workflow for changes under `prototype/` on `main`. The dashboard tab now identifies SEMS.
+
 ## Baseline through f820cb7
 Individual Task 3 commits are documented in evidence/github/README.md.
 ## Unreleased review changes

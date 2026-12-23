@@ -4,6 +4,12 @@
 
 BTS4493 Software Engineering Project
 
+**[Open the live SEMS prototype](https://rtachie.github.io/RHSNOVA/)**
+
+Use fictional data only. Records stay in the current browser.
+
+The [Pages workflow](https://github.com/rtachie/RHSNOVA/actions/workflows/pages.yml) publishes only `prototype/` when changes to that folder reach `main`. Documentation-only changes skip deployment. To redeploy manually, run **Deploy SEMS prototype** from GitHub Actions on `main`.
+
 ## Task 3: Functional and Non-Functional Requirements
 
 ### Abdul Raziq bin Abdul Rashid (TG24007)
