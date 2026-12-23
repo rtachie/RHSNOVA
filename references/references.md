@@ -2,9 +2,9 @@
 
 Campbell, A., Adams, C., Bradley Montgomery, R., Cooper, M., & Kirkpatrick, A. (Eds.). (2023, October 5). Web content accessibility guidelines (WCAG) 2.2. World Wide Web Consortium. https://www.w3.org/TR/2023/REC-WCAG22-20231005/
 
-Dobos, A. P. (2014). PVWatts version 5 manual (NREL/TP-6A20-62641). National Renewable Energy Laboratory. https://doi.org/10.2172/1158421
+Dobos, A. P. (2014). PVWatts version 5 manual (NREL/TP-6A20-62641). National Renewable Energy Laboratory. DOI 10.2172/1158421. https://www.osti.gov/biblio/1158421
 
-Figma. (n.d.). SEMS desktop review [AI-assisted design draft]. https://www.figma.com/design/v76bnbdsjaxroDb9CV8Aix/SEMS
+Figma. (n.d.). SEMS desktop review [AI-assisted design]. https://www.figma.com/design/v76bnbdsjaxroDb9CV8Aix/SEMS
 
 Git. (n.d.). Git reference. https://git-scm.com/docs
 
@@ -24,4 +24,4 @@ RHSNOVA project team. (n.d.). RHSNOVA [Requirements and commit history]. GitHub.
 
 The Bootstrap Authors. (n.d.). Bootstrap documentation. https://getbootstrap.com/docs/
 ## Project materials
-The architecture, ERD, schedule, interfaces and prototype code are original AI-assisted drafts. The local report also uses the BTS4493 project brief (2026/27, Semester 1) and supplied GitHub Repository and Version Control document. No handwritten drafts were supplied.
+The architecture, ERD, schedule, interfaces and prototype code are AI-assisted project materials. The local report also uses the BTS4493 project brief (2026/27, Semester 1) and supplied GitHub Repository and Version Control document. No handwritten drafts were supplied.

@@ -1,6 +1,6 @@
 # customer data dictionary
 
-Assigned reviewer: Raziq. All fields are NOT NULL.
+Module owner: Abdul Raziq. All fields are NOT NULL.
 
 | Field | SQL type | Constraint | Example |
 | --- | --- | --- | --- |

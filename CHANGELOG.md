@@ -1,4 +1,6 @@
 # Review log
+## Submission preparation
+Aligned the public proposal with the manual corrections, refreshed the Figma exports and public slides, and recorded the six passing live cases for b4831cd. Private assessment pages and screenshots remain local.
 ## Figma form updates
 Synchronized three form headings, required markers, customer ID and search wording, daily generation rules and project status guidance. Refreshed Task 7, the matching presentation images and browser checks.
 ## Live verification materials
@@ -9,7 +11,7 @@ Added the live demo link and a Pages workflow for changes under `prototype/` on 
 
 ## Baseline through f820cb7
 Individual Task 3 commits are documented in evidence/github/README.md.
-## Unreleased review changes
+## Initial proposal materials
 Added proposal sections, traceability, model and SQL, estimates, Figma and browser screens, local demo, six planned cases, observed checks, ethics and publication prompts, and discussion materials.
 
 ### AI-assisted commits on feature/sems-complete-project

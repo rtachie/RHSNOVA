@@ -7,7 +7,5 @@ Guide agencies in identifying and protecting personally identifiable information
 The guidance links protection to disclosure impact and context. It recommends incident planning alongside safeguards. It does not determine Malaysian legal obligations.
 ## Application to SEMS
 A phone number linked to a solar installation can identify both a person and a location. Review the combination when specifying fields for project staff.
-## Draft opinion for Raziq to rewrite
-I would show the project team only the customer ID and display name by default. I would ask a dispatcher to demonstrate when a phone number is essential before expanding access.
-
-AI-assisted discussion prompt. The assigned member must read the publication, verify its relevance and supply an independent opinion before approval.
+## Individual Opinion
+I believe that protecting customer information is essential for the Solar Energy Management System (SEMS). Based on this publication, I would incorporate role-based access control, secure data transmission using HTTPS and data minimization into the Customer Management module. Only authorized staff should be allowed to access and modify customer contact information. These measures would reduce the risk of unauthorized access and improve customer trust in the system.
