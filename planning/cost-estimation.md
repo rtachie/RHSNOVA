@@ -18,4 +18,4 @@ All figures are planning assumptions in Malaysian ringgit. No prior budget was s
 | Subtotal |  | 240 h + hosting | 6120 |
 | Contingency |  | 10% | 612 |
 | Estimated total |  |  | 6732 |
-Existing computers and education or free software access are assumed. The team averages 5.7 hours per person per week. A local demo incurs no hosting charge. Labour represents effort value, not a payroll commitment. Each additional 10 hours adds RM 275 including contingency.
+Existing computers and education or free software access are assumed. The team averages 5.7 hours per person per week. The hosting allowance covers a proposed backend and excludes the static Pages demo. Labour represents effort value, not a payroll commitment. Each additional 10 hours adds RM 275 including contingency.

@@ -1,4 +1,7 @@
 # Review log
+## Live verification materials
+Updated the proposal, presentation and checklist with the public URL, deployment retry and six passing Chrome workflows.
+
 ## GitHub Pages
 Added the live demo link and a Pages workflow for changes under `prototype/` on `main`. The dashboard tab now identifies SEMS.
 

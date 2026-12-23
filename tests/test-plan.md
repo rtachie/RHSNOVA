@@ -1,17 +1,23 @@
 # Test method and observations
 
-## Planned execution
-Start the static demo in Chrome with a fresh origin and one tab. Assume an authorized operator for the workflow. Execute TC-01, 02, 05, 06, 03 and 04 in that order. Preserve state between checks. On failure record actual data, browser and steps. Restart in a clean context after fixes.
-## Observed browser results
-| Case | Chrome automation observation |
+## Live verification • 6 of 6 passed
+https://rtachie.github.io/RHSNOVA/
+
+Chrome automation used a fresh browser session and fictional data. Run TC-01, 02, 05, 06, 03 and 04 in sequence so the new customer and project remain available. The live run used the public URL in place of the loopback address in tests/browser.cjs.
+
+| Case | Observed result on the live site |
 | --- | --- |
-| TC-01 | Save confirmed C1006. |
-| TC-02 | ID search returned one row after the name-based edit. The new phone appeared. |
-| TC-03 | The selector had three options. Negative input raised rangeUnderflow. The valid save succeeded and the duplicate warning appeared. |
-| TC-04 | After reload, filtering showed one row and 12.50 kWh. Clearing showed 366.50 kWh. |
-| TC-05 | P106 and Demo Test appeared in the project table. |
-| TC-06 | Both status update messages appeared in sequence. |
-The six scripted flows passed their assertions. The script did not independently assert every visual state or authorization. All four pages fit the body width at 1024, 1280 and 1440 pixels. MySQL execution, access control, load and staff usability studies remain open.
+| TC-01 | Pass. Saving Demo Test created C1006 and a sixth customer row. |
+| TC-02 | Pass. Name search found the record. After editing, ID search returned one row with phone 000000001. |
+| TC-03 | Pass. The selector listed only P101, P102 and P106. The form rejected −1, accepted 12.50 kWh and blocked a second value for the same site and day. |
+| TC-04 | Pass. After reload, P106 on 13 November 2026 showed one row totalling 12.50 kWh. Clearing the filters restored 366.50 kWh. |
+| TC-05 | Pass. Creating Lab A for C1006 registered P106 as Scheduled. |
+| TC-06 | Pass. Start and Complete advanced P106 to In Progress and then Completed. The row offered no further transition. |
+
+## Additional checks
+All four pages fit widths of 1024, 1280 and 1440 pixels. Navigation, invalid contact feedback, reversed date ranges, zero generation and persisted edits passed. No failed network requests were observed during the run.
+## Verification limits
+A separate SQLite adaptation checked basic constraints. Native MySQL triggers and concurrency, production roles and transport, load performance and the timed staff study remain unverified.
 
 ## Supporting database check
 A temporary SQLite adaptation of the three tables returned 60 kWh for the P101 seed query. It accepted zero output and rejected a duplicate day, negative output, an orphan project, an orphan reading, deletion of a referenced customer and zero capacity. The adaptation omitted engine options, secondary indexes, automatic numbering syntax and MySQL triggers. It cannot establish MySQL compatibility, trigger behaviour or concurrency safety.
