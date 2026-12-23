@@ -55,4 +55,13 @@ BTS4493 Software Engineering Project
 
 - *NFR-03 (Usability):* At least 4 of 5 representative staff users shall complete an installation status update within 60 seconds without assistance during usability testing.
 
-- 
+## SEMS review materials
+[Proposal draft](Proposal.md) · [Checklist](PROJECT_CHECKLIST.md) · [Editable screens](designs/figma-links.md) · [Tests](tests/test-plan.md) · [Discussion](presentation/presentation-outline.md)
+
+From the repository root run `python -m http.server 8743 --bind 127.0.0.1 --directory prototype` and open http://127.0.0.1:8743/ in one tab. Use fictional data only. A new private browser session provides fresh seed data. Do not open the files individually because local storage depends on origin.
+
+For the proposed database, use the MySQL 8.4 client in an empty disposable schema. Source database/schema.sql then database/sample-data.sql. The example query should return 60.00. This is separate from the browser demo.
+
+All additional materials are AI-assisted drafts pending individual edits. Original evidence and unredacted reports stay local.
+
+With Node.js, Chrome and Playwright available, run `node tests/browser.cjs` while the loopback server is running. The checks use an isolated browser context.
