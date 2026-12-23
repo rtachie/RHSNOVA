@@ -1,0 +1,40 @@
+name: Deploy SEMS prototype
+
+on:
+  push:
+    branches: [main]
+    paths: ['prototype/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: sems-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Check required files
+        working-directory: prototype
+        run: |
+          for file in index.html customers.html installations.html energy-records.html css/style.css js/app.js; do
+            test -s "$file" || { echo "Missing or empty file $file"; exit 1; }
+          done
+          node --check js/app.js
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: prototype
+      - id: deployment
+        uses: actions/deploy-pages@v4

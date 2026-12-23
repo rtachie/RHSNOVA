@@ -16,4 +16,4 @@
 | 13 | Pending Review | Review sources and add genuine drafts if available |
 | Part B | Pending Review | Rehearse nine slides and Q&A |
 
-Task 8 is not applicable. The brief skips it. Local PDF and Word review copies await team approval. Feature branch publication and PR approved. Merge, deployment and submission remain pending.
+Task 8 is not applicable. The brief skips it. PR #1 merged and the prototype is live on GitHub Pages. Local PDF and Word review copies await team approval before submission.
