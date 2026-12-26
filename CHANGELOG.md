@@ -1,4 +1,10 @@
 # Review log
+## Website fixes and phone layouts
+Open tabs now share the latest saved records, so a change in one no longer replaces a change in another. New projects always appear in the list, View on the Dashboard opens the chosen project, customer edits can be cancelled, energy dates must fall between the scheduled date and today, and unreadable saved data restores the demo data with a message. Dashboard, Customers and Energy Records have phone layouts, and every page uses the same menu icons.
+## Installations page redesign
+The Installations page now shows the project list beside a panel for the new project form or one project's details. Added search, status filters, project names on the Start and Complete buttons, a capacity summary by status, and a phone layout.
+## Installation status controls
+Double-clicking Start or holding Enter now advances a project by one status only. Keyboard focus stays on the updated project after each change.
 ## Submission preparation
 Aligned the public proposal with the manual corrections, refreshed the Figma exports and public slides, and recorded the six passing live cases for b4831cd. Private assessment pages and screenshots remain local.
 ## Figma form updates
