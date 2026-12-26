@@ -25,3 +25,5 @@ Raziq (8013d86), Hazim (0652522) and Syahir (f820cb7) each committed their requi
 
 ## Open checks
 The section column remains blank until confirmed. The browser tests used fictional records. Native MySQL, production access controls and transport, load performance and timed staff usability have not been verified. No handwritten drafts were available.
+
+The prototype changed after the b4831cd test results: Installations redesign, website fixes and phone layouts (see [CHANGELOG.md](CHANGELOG.md)). The six cases passed again in a local browser. `tests/browser.cjs` and the live site have not been rerun, and the new energy date rule needs team confirmation.
